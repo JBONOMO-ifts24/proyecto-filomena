@@ -18,8 +18,8 @@ const upload = require('../middleware/upload');
 
 
 // Rutas protegidas (solo admin)
-router.post('/posteos', auth, admin, upload.array('imagenes', 3), crearPosteo);
-router.put('/posteos/:id', auth, admin, upload.array('imagenes', 3), modificarPosteo);
+router.post('/posteos', auth, admin, upload.array('imagenes', 3), upload.processUploadedImages, crearPosteo);
+router.put('/posteos/:id', auth, admin, upload.array('imagenes', 3), upload.processUploadedImages, modificarPosteo);
 router.delete('/posteos/:id', auth, admin, eliminarPosteo);
 
 // Rutas de visualización (público)

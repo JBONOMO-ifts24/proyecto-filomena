@@ -127,9 +127,6 @@ app.use('/uploads', express.static('uploads'));
 // Middleware global para manejo de errores (especialmente Multer)
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
-    if (err.code === 'LIMIT_FILE_SIZE') {
-      return res.status(400).json({ error: 'La imagen supera el límite de tamaño permitido de 2MB.' });
-    }
     return res.status(400).json({ error: `Error al subir archivo: ${err.message}` });
   } else if (err) {
     // Si es un error de validación o tipo no permitido, usar 400

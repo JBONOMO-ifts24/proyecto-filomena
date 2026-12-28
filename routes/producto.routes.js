@@ -17,10 +17,10 @@ router.get('/admin/productos/exportar-sheets', auth, admin, exportarGoogleSheets
 router.get('/admin/catalogo/exportar-zip', auth, admin, exportarCatalogoZip);
 router.post('/admin/productos/importar', auth, admin, uploadExcel.single('archivo_stock'), importarStock);
 
-router.post('/productos', auth, admin, upload.array('imagenes', MAX_PRODUCT_IMAGES), crearProducto);
+router.post('/productos', auth, admin, upload.array('imagenes', MAX_PRODUCT_IMAGES), upload.processUploadedImages, crearProducto);
 router.get('/productos', auth, admin, listarProductos);
 router.delete('/productos/:id', auth, admin, eliminarProducto);
-router.put('/productos/:id', auth, admin, upload.array('imagenes', MAX_PRODUCT_IMAGES), modificarProducto);
+router.put('/productos/:id', auth, admin, upload.array('imagenes', MAX_PRODUCT_IMAGES), upload.processUploadedImages, modificarProducto);
 router.post('/productos/:id/duplicar', auth, admin, duplicarProducto);
 
 module.exports = router;
