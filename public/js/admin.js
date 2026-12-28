@@ -43,6 +43,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const productSearch = document.getElementById('productos-search');
+    const clearProductSearch = document.getElementById('productos-search-clear');
+    if (productSearch && clearProductSearch) {
+        productSearch.addEventListener('input', applyProductSearch);
+        clearProductSearch.addEventListener('click', () => {
+            productSearch.value = '';
+            productSearch.focus();
+            applyProductSearch();
+        });
+    }
+
     // Lógica de Formulario Admin (Creación/Edición)
     const adminForm = document.getElementById('admin-form');
     if (adminForm) {
@@ -547,7 +558,37 @@ function renderTable(entity, data) {
 
 
         tbody.innerHTML += row;
+
+        if (entity === 'productos') {
+            const renderedRow = tbody.lastElementChild;
+            renderedRow.dataset.search = [item.codigo, item.nombre, item.modelo?.nombre]
+                .filter(Boolean)
+                .join(' ');
+        }
     });
+
+    if (entity === 'productos') applyProductSearch();
+}
+
+function applyProductSearch() {
+    const searchInput = document.getElementById('productos-search');
+    const clearButton = document.getElementById('productos-search-clear');
+    const emptyMessage = document.getElementById('productos-search-empty');
+    const rows = document.querySelectorAll('#productos-table-body tr');
+    if (!searchInput || !clearButton || !emptyMessage) return;
+
+    const normalizeText = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const query = normalizeText(searchInput.value.trim());
+    let visibleRows = 0;
+
+    rows.forEach(row => {
+        const matches = normalizeText(row.dataset.search || '').includes(query);
+        row.style.display = matches ? '' : 'none';
+        if (matches) visibleRows++;
+    });
+
+    clearButton.style.display = query ? 'block' : 'none';
+    emptyMessage.style.display = query && visibleRows === 0 ? 'block' : 'none';
 }
 
 async function deleteItem(entity, id) {
