@@ -107,6 +107,15 @@
             <button class="btn-primary" onclick="openModal('producto')">+ Nuevo Producto</button>
         </div>
 
+        <div style="max-width: 600px; margin-bottom: 1.5rem; position: relative;">
+            <label for="productos-search" style="display: block; margin-bottom: 0.4rem; color: var(--text-main); font-weight: 600;">Buscar productos para editar</label>
+            <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--glass-border); border-radius: 8px; padding: 0.25rem 0.6rem;">
+                <input type="search" id="productos-search" placeholder="Nombre, código o modelo..." style="width: 100%; min-width: 0; border: none; background: transparent; padding: 0.65rem 0.4rem; font: inherit; color: var(--text-main); outline: none;">
+                <button type="button" id="productos-search-clear" aria-label="Limpiar búsqueda" title="Limpiar búsqueda" style="display: none; border: none; background: none; color: var(--text-light); font-size: 1.4rem; cursor: pointer;">&times;</button>
+            </div>
+        </div>
+        <p id="productos-search-empty" role="status" style="display: none; color: var(--text-light); margin: 0 0 1rem;">No se encontraron productos con esa búsqueda.</p>
+
         <div class="table-container" style="background: var(--surface); border-radius: 12px; overflow-x: auto; box-shadow: var(--shadow-sm);">
             <table style="width: 100%; border-collapse: collapse; min-width: 560px;">
                 <thead style="background: rgba(0,0,0,0.05);">

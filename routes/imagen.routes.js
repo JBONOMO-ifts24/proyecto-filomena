@@ -10,7 +10,7 @@ const upload = require('../middleware/upload');
 
 
 // Subir imagen (protegido)
-router.post('/imagenes', auth, upload.single('imagen'), subirImagen);
+router.post('/imagenes', auth, upload.single('imagen'), upload.processUploadedImages, subirImagen);
 // Listar imágenes de un producto (protegido)
 router.get('/imagenes/:productoId', auth, listarImagenesPorProducto);
 // Eliminar imagen (protegido)
